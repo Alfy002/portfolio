@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Forma – Alfonso Ferraro</title>
+<meta name="claude:search" content="Case study della PWA Forma, raccontato come una tavola tecnica su sfondo blueprint: la settimana di allenamento in Home, il flusso Allena con timer di recupero, la guida agli esercizi, le statistiche e le specifiche tecniche. Stile scuro rosso con font Anton.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141210;--card:#1b1917;--red:#f43a2a;--mut:#9a948f;--line:#2a2623;--ac:#d97757;--warm:#c9a45c;--calm:#6fb5b0;--ok:#8fb573;--mono:"JetBrains Mono",ui-monospace,monospace;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:#fff;font:15px/1.7 Inter,system-ui,sans-serif;background-image:linear-gradient(#f43a2a14 1px,transparent 1px),linear-gradient(90deg,#f43a2a14 1px,transparent 1px),linear-gradient(#f43a2a08 1px,transparent 1px),linear-gradient(90deg,#f43a2a08 1px,transparent 1px);background-size:128px 128px,128px 128px,16px 16px,16px 16px;overflow-x:hidden}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-weight:400;line-height:1}
+.dot{color:var(--red)}
+.wrap{max-width:1000px;margin:0 auto;padding:96px 24px;position:relative}
+.eyebrow{font:12px Anton,Impact,sans-serif;color:var(--red);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+h2{font-size:clamp(34px,5vw,56px);margin-bottom:24px}
+p{color:var(--mut);max-width:620px;margin-bottom:16px}p b{color:#fff;font-weight:600}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.5px;color:var(--red)}
+.top{display:flex;justify-content:space-between;padding:28px 24px;max-width:1100px;margin:0 auto}
+.top a{color:#fff;text-decoration:none;font:600 11px Inter;text-transform:uppercase;letter-spacing:.8px}
+.top .logo{font:26px Anton}
+
+/* tavola: numero e crocini agli angoli */
+.tav{position:absolute;top:56px;right:24px;font-family:var(--mono);font-size:10px;letter-spacing:1px;color:#f43a2a99;text-transform:uppercase}
+.sheet{position:relative}
+.sheet::before,.sheet::after{content:"";position:absolute;width:14px;height:14px;border:solid #f43a2a99;pointer-events:none}
+.sheet::before{top:-8px;left:-8px;border-width:1px 0 0 1px}
+.sheet::after{bottom:-8px;right:-8px;border-width:0 1px 1px 0}
+
+/* hero */
+.hero{min-height:80vh;display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:48px;align-items:center}
+.hero-txt{display:flex;flex-direction:column}
+.hero h1{font-size:clamp(40px,7.5vw,88px);letter-spacing:1px}
+.hero .stamp{display:inline-block;border:2px solid var(--red);color:var(--red);padding:4px 12px;font:600 11px Inter;letter-spacing:1px;text-transform:uppercase;transform:rotate(-3deg);margin-bottom:24px;align-self:flex-start}
+.hero-ph{position:relative}
+.hero-ph .im{transform:rotate(3deg)}.hero-ph .im:hover{transform:rotate(0)}
+.dim{position:absolute;font-family:var(--mono);font-size:10px;color:#f43a2acc;letter-spacing:.5px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.dim.v{left:-34px;top:0;bottom:0;writing-mode:vertical-rl;transform:rotate(180deg);justify-content:center}
+.dim.v::before,.dim.v::after{content:"";flex:1;border-left:1px solid #f43a2a88}
+.dim.h{left:0;right:0;bottom:-30px;justify-content:center}
+.dim.h::before,.dim.h::after{content:"";flex:1;border-top:1px solid #f43a2a88}
+.meta{display:flex;gap:32px;flex-wrap:wrap;margin-top:40px;border-top:1px dashed var(--line);padding-top:16px}.meta span{display:block;color:var(--mut);font-size:12px}
+.meta a{color:#fff}
+
+.bp{position:relative;border:1px dashed #f43a2a88;background:#141210cc;padding:32px;margin:32px 0}
+.bp::before{content:attr(data-t);position:absolute;top:-10px;left:16px;background:var(--bg);padding:0 8px;font:600 10px Inter;letter-spacing:1px;text-transform:uppercase;color:var(--red)}
+
+.im{position:relative;aspect-ratio:9/19.5;background:#9a9a9a;border-radius:20px;display:grid;place-items:center;overflow:hidden;box-shadow:0 16px 32px #0008;transition:transform .4s}
+.im:hover{transform:translateY(-8px) rotate(-1deg)}
+.im span{color:#222;font:600 12px/1.4 Inter,monospace;text-align:center;padding:8px;word-break:break-all}
+.im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cap{font:600 11px Inter;text-transform:uppercase;letter-spacing:.8px;text-align:center;margin-top:12px;color:#fff}
+.cap::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c,var(--red));margin-right:8px}
+.ex{font-size:13px;line-height:1.5;text-align:center;margin:6px auto 0}
+
+/* 01 · mappa delle quattro schede */
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px dashed #f43a2a88;margin-top:40px}
+.tabs div{padding:24px;position:relative}
+.tabs div+div{border-left:1px dashed #f43a2a55}
+.tabs .mono{display:block;margin-bottom:12px}
+.tabs h3{font-size:26px;margin-bottom:8px}
+.tabs p{font-size:13px;line-height:1.55;margin:0}
+
+/* 02 · telefono quotato */
+.anno{display:grid;grid-template-columns:260px minmax(0,1fr);gap:56px;align-items:start;margin-top:40px}
+.pin-ph{position:relative}
+.pin{position:absolute;left:-14px;width:24px;height:24px;margin-top:-12px;border-radius:50%;background:var(--red);color:#fff;font:600 11px/24px Inter;text-align:center;box-shadow:0 0 0 4px #f43a2a33;z-index:2}
+.pin::after{content:"";position:absolute;left:24px;top:11px;width:26px;border-top:1px dashed #fff8}
+.notes{list-style:none;padding:0;counter-reset:n}
+.notes li{counter-increment:n;display:grid;grid-template-columns:32px minmax(0,1fr);gap:4px 12px;padding:16px 0;border-bottom:1px dashed var(--line);color:var(--mut);font-size:14px;line-height:1.6}
+.notes li:first-child{padding-top:0}
+.notes li::before{content:counter(n,decimal-leading-zero);font-family:var(--mono);font-size:12px;color:var(--red);padding-top:2px;grid-row:span 2}
+.notes b{color:#fff;font-weight:600}
+.sw{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin:0 6px 0 0;vertical-align:baseline}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:56px}
+
+/* 03 · flusso Allena */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;margin-top:40px;position:relative}
+.step{position:relative}
+.step:not(:last-child)::after{content:"";position:absolute;top:42%;right:-34px;width:28px;height:28px;margin-top:-14px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M13 5l7 7-7 7'/%3E%3C/svg%3E") center/14px no-repeat;z-index:2}
+.step .mono{display:block;text-align:center;margin-bottom:10px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:48px}
+.fact{border-left:2px solid var(--red);padding:4px 0 4px 16px}
+.fact b{display:block;color:#fff;font-weight:600;margin-bottom:4px}
+.fact p{font-size:13px;line-height:1.55;margin:0}
+
+/* 04 · impara e tu */
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+
+/* 05 · cartiglio tecnico */
+.tb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid #f43a2a88;margin-top:40px;background:#141210e6}
+.tb>div{padding:20px 24px;border-bottom:1px solid #f43a2a44;border-right:1px solid #f43a2a44}
+.tb>div:nth-child(2n){border-right:0}
+.tb>div:nth-last-child(-n+2){border-bottom:0}
+.tb .mono{display:block;margin-bottom:6px;text-transform:uppercase}
+.tb p{color:#fff;margin:0;font-size:14px;line-height:1.55}
+.tb p small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+.pal{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:6px}
+.pal span{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;color:var(--mut)}
+.pal i{width:16px;height:16px;border-radius:4px;background:var(--c);border:1px solid #fff2}
+.credit{font-size:12px;margin-top:16px}
+
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+/* pulsanti: stessa animazione di index */
+.btn{--base:#fff;--ink:#111;--fill:var(--red);--fill-ink:#fff;position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:space-between;gap:18px;min-height:46px;border:0;border-radius:99px;padding:5px 5px 5px 22px;font:600 11px Inter,sans-serif;letter-spacing:.8px;text-transform:uppercase;white-space:nowrap;cursor:pointer;background:var(--base);color:var(--ink);text-decoration:none;transition:color .2s .18s,transform .2s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--fill);clip-path:circle(0% at 50% 50%);transition:clip-path .55s cubic-bezier(.65,0,.35,1)}
+.btn i{width:36px;height:36px;flex:none;border-radius:50%;background:var(--fill);color:var(--fill-ink);display:grid;place-items:center;transition:background-color .35s,color .35s}
+.btn i svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s cubic-bezier(.65,0,.35,1)}
+.btn.red{--base:var(--red);--ink:#fff;--fill:#fff;--fill-ink:var(--red)}
+.btn:hover,.btn:focus-visible{color:var(--fill-ink)}
+.btn.red:hover,.btn.red:focus-visible{color:#111}
+.btn:hover::before,.btn:focus-visible::before{clip-path:circle(75% at 50% 50%)}
+.btn:hover i,.btn:focus-visible i{background:var(--fill-ink);color:var(--fill)}
+.btn:hover i svg,.btn:focus-visible i svg{transform:rotate(-45deg)}
+.btn:active{transform:scale(.96)}
+@media(hover:none){
+.btn:hover,.btn:focus-visible,.btn.red:hover,.btn.red:focus-visible{color:var(--ink)}
+.btn:hover::before,.btn:focus-visible::before{clip-path:circle(0% at 50% 50%)}
+.btn:hover i,.btn:focus-visible i{background:var(--fill);color:var(--fill-ink)}
+.btn:hover i svg,.btn:focus-visible i svg{transform:none}
+.btn:active,.btn.red:active{color:var(--fill-ink)}
+.btn:active::before{clip-path:circle(75% at 50% 50%)}
+.btn:active i{background:var(--fill-ink);color:var(--fill)}
+.btn:active i svg{transform:rotate(-45deg)}
+}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.rv{opacity:0;transform:translateY(32px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+
+@media(max-width:800px){
+.wrap{padding:64px 20px}.bp{padding:24px 20px}.tav{top:28px;right:20px}
+.top{padding:20px}.top a{padding:8px 0}h2{margin-bottom:16px}
+.hero{overflow-x:clip;grid-template-columns:minmax(0,1fr) min(30vw,200px);grid-template-areas:"st ph" "ey ph" "ti ph" "me me";gap:0 14px;align-items:start;min-height:0;padding-top:20px;padding-bottom:56px}
+.hero-txt{display:contents}
+.hero .stamp{grid-area:st;justify-self:start;margin-bottom:22px;padding:3px 10px;font-size:10px}
+.hero .eyebrow{grid-area:ey;font-size:13px;margin-bottom:18px}
+.hero h1{grid-area:ti;font-size:min(8.4vw,64px);line-height:1.02}
+.hero-ph{grid-area:ph}.dim{display:none}
+.hero-ph .im{border-radius:16px}
+.meta{grid-area:me;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:40px}
+.meta div{font:600 13px/1.35 Inter,sans-serif;color:#fff}
+.meta span{font:500 10px Inter,sans-serif;letter-spacing:.8px;text-transform:uppercase;margin-bottom:4px}
+.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tabs div{padding:20px}
+.tabs div:nth-child(3){border-left:0}
+.tabs div:nth-child(n+3){border-top:1px dashed #f43a2a55}
+.anno{grid-template-columns:1fr;gap:40px}
+.pin-ph{max-width:240px;margin:0 auto;width:100%}
+.g3,.g4,.flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}
+.step:not(:last-child)::after{display:none}
+.facts{grid-template-columns:1fr;gap:20px}
+.tb{grid-template-columns:1fr}
+.tb>div{border-right:0}
+.tb>div:nth-last-child(2){border-bottom:1px solid #f43a2a44}
+}
+@media(max-width:480px){.wrap{padding:48px 16px}.tabs{grid-template-columns:1fr}.tabs div{border-left:0!important}.tabs div+div{border-top:1px dashed #f43a2a55}.tabs h3{font-size:22px}.cap{font-size:10px}.ex{font-size:12px}.tb>div{padding:16px}.btn{width:100%;justify-content:space-between}#fine{padding-bottom:96px!important}}
+@media(hover:none){.im:hover{transform:none}.hero-ph .im:hover{transform:rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+/* logo AF: all'hover si sposta e compare la freccia indietro (la hitbox del link non si muove) */
+.top .logo{position:relative;display:inline-block}
+.top .logo::before{content:"";position:absolute;left:0;right:0;top:-8px;bottom:-8px}
+.top .logo .af{display:inline-block;transition:transform .4s cubic-bezier(.65,0,.35,1)}
+.top .logo .back{position:absolute;left:0;top:50%;width:20px;height:20px;margin-top:-10px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:translateX(10px);transition:opacity .3s,transform .4s cubic-bezier(.65,0,.35,1)}
+@media(hover:hover){.top .logo:hover .af,.top .logo:focus-visible .af{transform:translateX(26px)}.top .logo:hover .back,.top .logo:focus-visible .back{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="top"><a class="logo" href="index.html" aria-label="Torna ai progetti"><svg class="back" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="af">AF<span class="dot">.</span></span></a></div>
+
+<header class="wrap hero">
+<div class="hero-txt">
+  <span class="stamp">Online · PWA</span>
+  <div class="eyebrow">01 · PWA Personale · Fitness</div>
+  <h1>La scheda<br>della palestra,<br>in tasca<span class="dot">.</span></h1>
+  <div class="meta"><div><span>App</span>Forma</div><div><span>Ruolo</span>Design e codice</div><div><span>Tipo</span>PWA mobile</div></div>
+</div>
+<div class="hero-ph"><span class="dim v">844 px</span><div class="im"><span>img/forma/home.png</span><img src="img/forma/home.png" alt="Home di Forma: la settimana di allenamento" onerror="this.remove()"></div><span class="dim h">390 px</span></div>
+</header>
+
+<section class="wrap rv" id="struttura">
+  <span class="tav">Tav. 01 / 05</span>
+  <div class="eyebrow">Capitolo 01 · L’idea</div>
+  <h2>Quattro schede,<br>una settimana<span class="dot">.</span></h2>
+  <p>Forma tiene in un solo posto <b>cosa fare ogni giorno, come farlo e quanto recuperare.</b> La barra in basso divide l’app in quattro parti, una per ogni momento.</p>
+  <div class="tabs sheet">
+    <div><span class="mono">A · HOME</span><h3>Programma</h3><p>La settimana giorno per giorno: pre-allenamento, allenamento, post-allenamento e note.</p></div>
+    <div><span class="mono">B · ALLENA</span><h3>Esegui</h3><p>Scegli il giorno e parti: un esercizio alla volta, con il timer di recupero.</p></div>
+    <div><span class="mono">C · IMPARA</span><h3>Tecnica</h3><p>85 esercizi in 7 categorie, ognuno con illustrazione e guida.</p></div>
+    <div><span class="mono">D · TU</span><h3>Progressi</h3><p>Statistiche della settimana, pesi e tempi di recupero per ogni esercizio.</p></div>
+  </div>
+</section>
+
+<section class="wrap rv" id="home">
+  <span class="tav">Tav. 02 / 05</span>
+  <div class="eyebrow">Capitolo 02 · Home</div>
+  <h2>La settimana,<br>quotata<span class="dot">.</span></h2>
+  <div class="anno">
+    <div class="pin-ph">
+      <div class="im"><span>img/forma/home.png</span><img src="img/forma/home.png" alt="Home con i giorni e le tre sezioni" onerror="this.remove()"></div>
+      <span class="pin" style="top:14%">1</span>
+      <span class="pin" style="top:23%">2</span>
+      <span class="pin" style="top:33%">3</span>
+      <span class="pin" style="top:52%">4</span>
+      <span class="pin" style="top:95%">5</span>
+    </div>
+    <ol class="notes">
+      <li><b>Giorni in fila</b>Sette chip scorrevoli. Ogni giorno è di allenamento o di riposo, con nome e icona modificabili.</li>
+      <li><b>Tre blocchi, tre colori</b><span><i class="sw" style="--c:var(--warm)"></i>Pre-allenamento, <i class="sw" style="--c:var(--ac)"></i>Allenamento e <i class="sw" style="--c:var(--calm)"></i>Post-allenamento. Ognuno ha il suo «Aggiungi».</span></li>
+      <li><b>Esercizio in una riga</b>Nome, set × ripetizioni e peso. Tenendo premuto si cambia l’ordine.</li>
+      <li><b>Note</b>Un campo libero per gli appunti del giorno.</li>
+      <li><b>Barra in basso</b>Home, Allena, Impara, Tu. La scheda attiva si accende in arancio.</li>
+    </ol>
+  </div>
+  <div class="g4" style="margin-top:56px">
+    <div style="--c:var(--ac)"><div class="im"><span>img/forma/modifica-giorno.png</span><img src="img/forma/modifica-giorno.png" alt="Modifica giorno" onerror="this.remove()"></div><div class="cap">Modifica giorno</div><p class="ex">Si cambiano il nome del giorno e la sua icona.</p></div>
+    <div style="--c:var(--ac)"><div class="im"><span>img/forma/scegli-esercizi.png</span><img src="img/forma/scegli-esercizi.png" alt="Scegli esercizi" onerror="this.remove()"></div><div class="cap">Scegli esercizi</div><p class="ex">Filtri per categoria, selezione multipla numerata e «Crea» per un esercizio nuovo.</p></div>
+    <div style="--c:var(--ac)"><div class="im"><span>img/forma/modifica-esercizio.png</span><img src="img/forma/modifica-esercizio.png" alt="Modifica esercizio" onerror="this.remove()"></div><div class="cap">Modifica esercizio</div><p class="ex">Set e ripetizioni con − e +, recupero, peso in kg e «Rimuovi dal giorno».</p></div>
+    <div style="--c:var(--calm)"><div class="im"><span>img/forma/giorno-riposo.png</span><img src="img/forma/giorno-riposo.png" alt="Giorno di riposo" onerror="this.remove()"></div><div class="cap">Giorno di riposo</div><p class="ex">Al posto delle tre sezioni c’è il blocco Recupero: camminata, stretching, sonno, idratazione.</p></div>
+  </div>
+</section>
+
+<section class="wrap rv" id="allena">
+  <span class="tav">Tav. 03 / 05</span>
+  <div class="eyebrow">Capitolo 03 · Allena</div>
+  <h2>Dal giorno<br>all’ultimo set<span class="dot">.</span></h2>
+  <p>Allena riprende la scheda della Home e la trasforma in una sequenza: <b>un esercizio, un set, un recupero.</b> Un solo pulsante grande in basso porta avanti.</p>
+  <div class="flow">
+    <div class="step"><span class="mono">T0</span><div class="im"><span>img/forma/allena.png</span><img src="img/forma/allena.png" alt="Riepilogo del giorno" onerror="this.remove()"></div><div class="cap">Riepilogo</div><p class="ex">Durata stimata, esercizi, set totali, ripetizioni e muscoli allenati.</p></div>
+    <div class="step"><span class="mono">T1</span><div class="im"><span>img/forma/set.png</span><img src="img/forma/set.png" alt="Esercizio in corso" onerror="this.remove()"></div><div class="cap">Set in corso</div><p class="ex">«Esercizio 1 di 3», «Set 1 di 3», ripetizioni e la guida all’esecuzione.</p></div>
+    <div class="step"><span class="mono">T2</span><div class="im"><span>img/forma/recupero.png</span><img src="img/forma/recupero.png" alt="Timer di recupero" onerror="this.remove()"></div><div class="cap">Recupero</div><p class="ex">Schermo arancio, conto alla rovescia e anteprima del prossimo set.</p></div>
+    <div class="step"><span class="mono">T3</span><div class="im"><span>img/forma/completato.png</span><img src="img/forma/completato.png" alt="Allenamento completato" onerror="this.remove()"></div><div class="cap">Fatto</div><p class="ex">Anello pieno e i kg sollevati nella sessione.</p></div>
+  </div>
+  <div class="facts">
+    <div class="fact"><b>Timer sempre visibile</b><p>Se cambi scheda durante il recupero, il tempo resta in una pillola in alto. Toccandola torni al timer.</p></div>
+    <div class="fact"><b>Avviso a fine recupero</b><p>Allo scadere del tempo l’app suona e fa vibrare il telefono.</p></div>
+    <div class="fact"><b>Si riprende da dove eri</b><p>L’allenamento in corso viene salvato: riaprendo l’app compare «Continua allenamento».</p></div>
+  </div>
+</section>
+
+<section class="wrap rv" id="impara">
+  <span class="tav">Tav. 04 / 05</span>
+  <div class="eyebrow">Capitolo 04 · Impara e Tu</div>
+  <h2>Capire come,<br>vedere quanto<span class="dot">.</span></h2>
+  <div class="g4">
+    <div style="--c:var(--ac)"><div class="im"><span>img/forma/impara.png</span><img src="img/forma/impara.png" alt="Elenco esercizi" onerror="this.remove()"></div><div class="cap">Impara</div><p class="ex">Elenco con illustrazioni, filtrabile per Petto, Schiena, Gambe, Spalle, Braccia, Core e Cardio.</p></div>
+    <div style="--c:var(--ac)"><div class="im"><span>img/forma/guida.png</span><img src="img/forma/guida.png" alt="Guida all’esercizio" onerror="this.remove()"></div><div class="cap">Guida</div><p class="ex">Tre blocchi: Come farlo, Posizione del corpo, Cosa evitare.</p></div>
+    <div style="--c:var(--ok)"><div class="im"><span>img/forma/statistiche.png</span><img src="img/forma/statistiche.png" alt="Statistiche" onerror="this.remove()"></div><div class="cap">Statistiche</div><p class="ex">Anello dei set fatti, grafico della settimana, tonnellate da alzare ed equilibrio muscolare.</p></div>
+    <div style="--c:var(--calm)"><div class="im"><span>img/forma/pesi-recuperi.png</span><img src="img/forma/pesi-recuperi.png" alt="Pesi e recuperi" onerror="this.remove()"></div><div class="cap">Pesi e recuperi</div><p class="ex">Recupero predefinito tra set e tra esercizi, poi kg e secondi per ogni esercizio.</p></div>
+  </div>
+</section>
+
+<section class="wrap rv" id="specifiche">
+  <span class="tav">Tav. 05 / 05</span>
+  <div class="eyebrow">Capitolo 05 · Specifiche</div>
+  <h2>Il cartiglio<span class="dot">.</span></h2>
+  <div class="tb sheet">
+    <div><span class="mono">Formato</span><p>Progressive Web App<small>Si installa dal browser e si apre a schermo intero, in verticale.</small></p></div>
+    <div><span class="mono">Codice</span><p>Un solo file HTML<small>HTML, CSS e JavaScript scritti a mano, senza framework.</small></p></div>
+    <div><span class="mono">Offline</span><p>Service worker<small>La pagina si aggiorna dalla rete e, senza connessione, si apre dalla cache.</small></p></div>
+    <div><span class="mono">Dati</span><p>Salvati sul telefono<small>Scheda, pesi e progressi restano nel dispositivo, senza account.</small></p></div>
+    <div><span class="mono">Font</span><p>Bricolage Grotesque<small>Titoli e testi, dal peso 400 all’800.</small></p></div>
+    <div><span class="mono">Palette</span><div class="pal">
+      <span><i style="--c:#262624"></i>#262624</span>
+      <span><i style="--c:#d97757"></i>#D97757</span>
+      <span><i style="--c:#c9a45c"></i>#C9A45C</span>
+      <span><i style="--c:#6fb5b0"></i>#6FB5B0</span>
+      <span><i style="--c:#8fb573"></i>#8FB573</span>
+    </div></div>
+  </div>
+  <p class="credit">Dati e illustrazioni degli esercizi: RepDB (repdb.co).</p>
+</section>
+
+<section class="wrap rv" id="fine" style="padding-bottom:160px">
+  <div class="btns">
+    <a class="btn red" href="https://alfy002.github.io/forma/" target="_blank" rel="noopener">Apri Forma <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></i></a>
+    <a class="btn" href="index.html">Torna ai progetti <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></i></a>
+  </div>
+</section>
+
+<script>
+const io=new IntersectionObserver(r=>r.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.1});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+</script>
+</body>
+</html>

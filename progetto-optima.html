@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Optima Redesign – Alfonso Ferraro</title>
+<meta name="claude:search" content="Case study di UI/UX redesign dell’app mobile Optima, raccontato come un blog su sfondo blueprint: dal problema dell’app originale al progetto con home a colori per luce, gas, internet e mobile, fatture, offerte, chat e profilo, più l’elenco dei punti ancora da correggere. Stile scuro rosso con font Anton.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141210;--card:#1b1917;--red:#f43a2a;--mut:#9a948f;--line:#2a2623;--g:#9acd32;--b:#00b8e2;--p:#ff3566;--y:#fabb00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:#fff;font:15px/1.7 Inter,system-ui,sans-serif;background-image:linear-gradient(#f43a2a14 1px,transparent 1px),linear-gradient(90deg,#f43a2a14 1px,transparent 1px),linear-gradient(#f43a2a08 1px,transparent 1px),linear-gradient(90deg,#f43a2a08 1px,transparent 1px);background-size:128px 128px,128px 128px,16px 16px,16px 16px;overflow-x:hidden}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-weight:400;line-height:1}
+.dot{color:var(--red)}
+.wrap{max-width:1000px;margin:0 auto;padding:96px 24px;position:relative}
+.eyebrow{font:12px Anton,Impact,sans-serif;color:var(--red);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+h2{font-size:clamp(34px,5vw,56px);margin-bottom:24px}
+p{color:var(--mut);max-width:620px;margin-bottom:16px}p b{color:#fff;font-weight:600}
+.top{display:flex;justify-content:space-between;padding:28px 24px;max-width:1100px;margin:0 auto}
+.top a{color:#fff;text-decoration:none;font:600 11px Inter;text-transform:uppercase;letter-spacing:.8px}
+.top .logo{font:26px Anton}
+.hero{min-height:80vh;display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:48px;align-items:center}
+.hero-txt{display:flex;flex-direction:column}
+.hero-ph .im{transform:rotate(3deg)}.hero-ph .im:hover{transform:rotate(0)}
+.hero h1{font-size:clamp(40px,7.5vw,88px);letter-spacing:1px}
+.hero .stamp{display:inline-block;border:2px solid var(--red);color:var(--red);padding:4px 12px;font:600 11px Inter;letter-spacing:1px;text-transform:uppercase;transform:rotate(-3deg);margin-bottom:24px;align-self:flex-start}
+.flow{display:flex;align-items:center;gap:16px;margin:16px 0}
+.flow svg{width:44px;height:64px;fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.flow em{font:600 12px/1.4 Inter,sans-serif;font-style:normal;letter-spacing:.8px;color:var(--red);text-transform:uppercase}
+.meta{display:flex;gap:32px;flex-wrap:wrap;margin-top:40px;border-top:1px dashed var(--line);padding-top:16px}.meta span{display:block;color:var(--mut);font-size:12px}
+.bp{position:relative;border:1px dashed #f43a2a88;background:#141210cc;padding:32px;margin:32px 0}
+.bp::before{content:attr(data-t);position:absolute;top:-10px;left:16px;background:var(--bg);padding:0 8px;font:600 10px Inter;letter-spacing:1px;text-transform:uppercase;color:var(--red)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);padding:24px}.card b{font:40px/1 Anton;color:transparent;-webkit-text-stroke:1px #a32a22;display:block;margin-bottom:16px}.card h3{font-size:22px;margin-bottom:8px}.card p{font-size:13px;margin:0}
+.card:not(:last-child)::after{content:"";position:absolute;right:-30px;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M13 5l7 7-7 7'/%3E%3C/svg%3E") center/14px no-repeat}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.im{position:relative;aspect-ratio:9/19.5;background:#9a9a9a;border-radius:20px;display:grid;place-items:center;overflow:hidden;box-shadow:0 16px 32px #0008;transition:transform .4s}
+.im:hover{transform:translateY(-8px) rotate(-1deg)}
+.im span{color:#222;font:600 12px/1.4 Inter,monospace;text-align:center;padding:8px;word-break:break-all}
+.im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.phones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:40px 0}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
+.cap{font:600 11px Inter;text-transform:uppercase;letter-spacing:.8px;text-align:center;margin-top:12px;color:#fff}
+.cap::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c,var(--red));margin-right:8px}
+.ex{font-size:13px;line-height:1.5;text-align:center;margin:6px auto 0}
+.ol{list-style:none;padding:0;color:var(--mut)}.ol li{margin-bottom:16px}.ol b{color:#fff;display:block}
+.leg{display:flex;flex-wrap:wrap;gap:12px 24px;list-style:none;padding:0;margin:16px 0}
+.leg li{display:flex;align-items:center;gap:8px;font:600 11px Inter;letter-spacing:.8px;text-transform:uppercase}
+.leg i{width:20px;height:20px;border-radius:50%;background:var(--c)}
+/* pulsanti: stessa animazione di index */
+.btn{--base:#fff;--ink:#111;--fill:var(--red);--fill-ink:#fff;position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:space-between;gap:18px;min-height:46px;border:0;border-radius:99px;padding:5px 5px 5px 22px;font:600 11px Inter,sans-serif;letter-spacing:.8px;text-transform:uppercase;white-space:nowrap;cursor:pointer;background:var(--base);color:var(--ink);text-decoration:none;transition:color .2s .18s,transform .2s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--fill);clip-path:circle(0% at 50% 50%);transition:clip-path .55s cubic-bezier(.65,0,.35,1)}
+.btn i{width:36px;height:36px;flex:none;border-radius:50%;background:var(--fill);color:var(--fill-ink);display:grid;place-items:center;transition:background-color .35s,color .35s}
+.btn i svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s cubic-bezier(.65,0,.35,1)}
+.btn.red{--base:var(--red);--ink:#fff;--fill:#fff;--fill-ink:var(--red)}
+.btn:hover,.btn:focus-visible{color:var(--fill-ink)}
+.btn.red:hover,.btn.red:focus-visible{color:#111}
+.btn:hover::before,.btn:focus-visible::before{clip-path:circle(75% at 50% 50%)}
+.btn:hover i,.btn:focus-visible i{background:var(--fill-ink);color:var(--fill)}
+.btn:hover i svg,.btn:focus-visible i svg{transform:rotate(-45deg)}
+.btn:active{transform:scale(.96)}
+@media(hover:none){
+.btn:hover,.btn:focus-visible,.btn.red:hover,.btn.red:focus-visible{color:var(--ink)}
+.btn:hover::before,.btn:focus-visible::before{clip-path:circle(0% at 50% 50%)}
+.btn:hover i,.btn:focus-visible i{background:var(--fill);color:var(--fill-ink)}
+.btn:hover i svg,.btn:focus-visible i svg{transform:none}
+.btn:active,.btn.red:active{color:var(--fill-ink)}
+.btn:active::before{clip-path:circle(75% at 50% 50%)}
+.btn:active i{background:var(--fill-ink);color:var(--fill)}
+.btn:active i svg{transform:rotate(-45deg)}
+}
+/* elementi da tavola tecnica, come in progetto-forma */
+.tav{position:absolute;top:56px;right:24px;font:500 10px "JetBrains Mono",ui-monospace,monospace;letter-spacing:1px;color:#f43a2a99;text-transform:uppercase}
+.sheet{position:relative;border:1px dashed #f43a2a55;padding:24px}
+.sheet::before,.sheet::after{content:"";position:absolute;width:14px;height:14px;border:solid #f43a2a99;pointer-events:none}
+.sheet::before{top:-8px;left:-8px;border-width:1px 0 0 1px}
+.sheet::after{bottom:-8px;right:-8px;border-width:0 1px 1px 0}
+.hero-ph{position:relative}
+.dim{position:absolute;font:500 10px "JetBrains Mono",ui-monospace,monospace;color:#f43a2acc;letter-spacing:.5px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.dim.v{left:-34px;top:0;bottom:0;writing-mode:vertical-rl;transform:rotate(180deg);justify-content:center}
+.dim.v::before,.dim.v::after{content:"";flex:1;border-left:1px solid #f43a2a88}
+.dim.h{left:0;right:0;bottom:-30px;justify-content:center}
+.dim.h::before,.dim.h::after{content:"";flex:1;border-top:1px solid #f43a2a88}
+@media(max-width:800px){.dim{display:none}.tav{top:28px;right:20px}.sheet{padding:16px}}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.rv{opacity:0;transform:translateY(32px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media(max-width:800px){.cols,.split{grid-template-columns:1fr}.cols{gap:40px}.card:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-34px;margin:0 0 0 -14px;transform:rotate(90deg)}.phones,.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:64px 20px}.bp{padding:24px 20px}}
+@media(max-width:800px){.top{padding:20px}.top a{padding:8px 0}.card{padding:20px}.card b{font-size:32px;margin-bottom:12px}.split{gap:32px}h2{margin-bottom:16px}}
+/* HERO MOBILE: titolo a sinistra, telefono a destra, dati in riga sotto */
+@media(max-width:800px){
+.hero{overflow-x:clip;display:grid;align-content:start;grid-template-rows:auto auto auto auto;grid-template-columns:minmax(0,1fr) min(30vw,200px);grid-template-areas:"st ph" "ey ph" "ti ph" "me me";gap:0 14px;align-items:start;min-height:0;padding-top:20px;padding-bottom:56px}
+.hero-txt{display:contents}
+.hero .stamp{grid-area:st;justify-self:start;margin-bottom:22px;padding:3px 10px;font-size:10px}
+.hero .eyebrow{grid-area:ey;font-size:13px;letter-spacing:1px;margin-bottom:18px}
+.hero h1{grid-area:ti;font-size:min(8.4vw,64px);line-height:1.02;letter-spacing:.3px}
+.flow{gap:8px;margin:10px 0 10px 4px}
+.flow svg{width:24px;height:38px}
+.flow em{font-size:10px;letter-spacing:.8px}
+.hero-ph{grid-area:ph;position:relative;isolation:isolate;margin-top:0}
+.hero-ph::before{content:"";position:absolute;inset:-18% -40%;background:radial-gradient(closest-side,#f43a2a47,transparent);z-index:-2}
+.hero-ph::after{content:"";position:absolute;inset:-8px;border:1px dashed #f43a2a77;border-radius:22px;transform:rotate(-3deg);z-index:-1}
+.hero-ph .im{border-radius:16px;border:1px solid #ffffff1f;box-shadow:0 18px 36px #000b}
+.meta{grid-area:me;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:40px;padding-top:16px}
+.meta div{font:600 13px/1.35 Inter,sans-serif;color:#fff}
+.meta span{font:500 10px Inter,sans-serif;letter-spacing:.8px;text-transform:uppercase;margin-bottom:4px}
+}
+@media(max-width:480px){.wrap{padding:48px 16px}.hero{padding-top:12px}.phones,.g3{gap:20px 12px}.cap{font-size:10px}.ex{font-size:12px}.bp{padding:24px 16px;margin:24px 0}.btn{width:100%;justify-content:space-between}#fine{padding-bottom:96px!important}}
+@media(hover:none){.im:hover{transform:none}.hero-ph .im:hover{transform:rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+/* cartiglio tecnico, come in progetto-forma */
+.mono{font:500 11px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.5px;color:var(--red)}
+.tb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid #f43a2a88;margin-top:40px;background:#141210e6}
+.tb>div{padding:20px 24px;border-bottom:1px solid #f43a2a44;border-right:1px solid #f43a2a44}
+.tb>div:nth-child(2n){border-right:0}
+.tb>div:nth-last-child(-n+2){border-bottom:0}
+.tb .mono{display:block;margin-bottom:6px;text-transform:uppercase}
+.tb p{color:#fff;margin:0;font-size:14px;line-height:1.55}
+.tb p small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+.pal{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:6px}
+.pal span{display:flex;align-items:center;gap:6px;font:500 11px "JetBrains Mono",ui-monospace,monospace;color:var(--mut)}
+.pal i{width:16px;height:16px;border-radius:4px;background:var(--c);border:1px solid #fff2}
+@media(max-width:800px){.tb{grid-template-columns:1fr}.tb>div{border-right:0}.tb>div:nth-last-child(2){border-bottom:1px solid #f43a2a44}}
+@media(max-width:480px){.tb>div{padding:16px}}
+/* logo AF: all'hover si sposta e compare la freccia indietro (la hitbox del link non si muove) */
+.top .logo{position:relative;display:inline-block}
+.top .logo::before{content:"";position:absolute;left:0;right:0;top:-8px;bottom:-8px}
+.top .logo .af{display:inline-block;transition:transform .4s cubic-bezier(.65,0,.35,1)}
+.top .logo .back{position:absolute;left:0;top:50%;width:20px;height:20px;margin-top:-10px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:translateX(10px);transition:opacity .3s,transform .4s cubic-bezier(.65,0,.35,1)}
+@media(hover:hover){.top .logo:hover .af,.top .logo:focus-visible .af{transform:translateX(26px)}.top .logo:hover .back,.top .logo:focus-visible .back{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="top"><a class="logo" href="index.html" aria-label="Torna ai progetti"><svg class="back" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="af">AF<span class="dot">.</span></span></a></div>
+
+<header class="wrap hero">
+<div class="hero-txt">
+  <span class="stamp">Work in progress</span>
+  <div class="eyebrow">04 · UI/UX Redesign · Mobile</div>
+  <h1>Questa app<br>fa schifo<span class="dot">.</span>
+    <span class="flow" aria-hidden="true"><svg viewBox="0 0 60 80"><path d="M30 4C14 24 46 44 30 70"/><path d="M18 58L30 72L42 58"/></svg><em>Ora la sistemo</em></span>
+    Miglioriamola<span class="dot">.</span></h1>
+  <div class="meta"><div><span>App</span>MyOptima</div><div><span>Ruolo</span>UI / UX design</div><div><span>Output</span>Prototipo mobile</div></div>
+</div>
+<div class="hero-ph"><span class="dim v" aria-hidden="true">844 px</span><div class="im"><span>img/optima/home-luce.png</span><img src="img/optima/home-vecchia.png" alt="Home di MyOptima ridisegnata" onerror="this.remove()"></div><span class="dim h" aria-hidden="true">390 px</span></div>
+</header>
+
+<section class="wrap rv" id="problema">
+  <span class="tav">Tav. 01 / 05</span>
+  <div class="eyebrow">Capitolo 01 · Il problema</div>
+  <h2>Un’app che ti chiede<br>di fare fatica<span class="dot">.</span></h2>
+  <p>Aprire l’app del proprio operatore dovrebbe voler dire una cosa: <b>vedere subito credito, consumi e fatture.</b> In MyOptima i dati ci sono tutti, ma sono piccoli, stretti e messi tutti allo stesso livello.</p>
+  <div class="split">
+    <div style="max-width:280px;margin:0 auto;width:100%"><div><div class="im"><span>img/optima/home-vecchia.png</span><img src="img/optima/home-vecchia.png" alt="La home originale" onerror="this.remove()"></div><div class="cap">La home originale</div></div></div>
+    <div class="bp" data-t="Cosa non funziona">
+      <ul class="ol">
+        <li><b>Icone senza nome</b>I cinque cerchi colorati in alto non dicono cosa sono: bisogna toccarli per scoprirlo.</li>
+        <li><b>Testo minuscolo</b>Etichette e valori sono piccoli e chiari, difficili da leggere in movimento.</li>
+        <li><b>Niente gerarchia</b>Credito, Giga, minuti e rinnovo hanno tutti lo stesso peso.</li>
+        <li style="margin:0"><b>Menu poco chiaro</b>«Fai da te» e «Assistenza» non spiegano cosa c’è dentro.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap rv" id="idea">
+  <span class="tav">Tav. 02 / 05</span>
+  <div class="eyebrow">Capitolo 02 · Da dove parto</div>
+  <h2>Tre idee,<br>una alla volta<span class="dot">.</span></h2>
+  <p>Non ho risolto tutto in un colpo: ho scelto i problemi da affrontare per primi, nell’ordine in cui l’utente li incontra.</p>
+  <div class="cols">
+    <div class="card"><b>01</b><h3>Un colore per servizio</h3><p>Verde per la luce, azzurro per il gas, rosa per internet, giallo per il mobile. Il colore dice dove sei.</p></div>
+    <div class="card"><b>02</b><h3>Un numero grande</h3><p>Ogni servizio mette in primo piano il dato che conta: kWh, smc, Mbps o Giga.</p></div>
+    <div class="card"><b>03</b><h3>La fattura in vista</h3><p>Se l’ultima fattura non è pagata, una card lo dice e propone subito di pagare.</p></div>
+  </div>
+</section>
+
+<section class="wrap rv" id="progetto">
+  <span class="tav">Tav. 03 / 05</span>
+  <div class="eyebrow">Capitolo 03 · Il risultato</div>
+  <h2>Una home, quattro colori<span class="dot">.</span></h2>
+  <p>La struttura resta la stessa per tutti i servizi, cambiano colore e dato principale. In basso la barra ha cinque voci chiare: <b>Home, Fatture, Offerte, Aiuto, Profilo.</b></p>
+  <ul class="leg">
+    <li style="--c:var(--g)"><i></i>Luce · #9ACD32</li>
+    <li style="--c:var(--b)"><i></i>Gas · #00B8E2</li>
+    <li style="--c:var(--p)"><i></i>Internet · #FF3566</li>
+    <li style="--c:var(--y)"><i></i>Mobile · #FABB00</li>
+  </ul>
+  <div class="phones sheet">
+    <div style="--c:var(--g)"><div class="im"><span>img/optima/home-luce.png</span><img src="img/optima/home-luce.png" alt="Home luce" onerror="this.remove()"></div><div class="cap">Luce</div><p class="ex">Grafico dei consumi, kWh e costo del mese.</p></div>
+    <div style="--c:var(--b)"><div class="im"><span>img/optima/home-gas.png</span><img src="img/optima/home-gas.png" alt="Home gas" onerror="this.remove()"></div><div class="cap">Gas</div><p class="ex">Stesso schema, con i consumi in smc. Senza servizio attivo mostra l’offerta.</p></div>
+    <div style="--c:var(--p)"><div class="im"><span>img/optima/home-internet.png</span><img src="img/optima/home-internet.png" alt="Home internet" onerror="this.remove()"></div><div class="cap">Internet</div><p class="ex">Velocità in Mbps sul totale di copertura, upload, ping e tecnologia.</p></div>
+    <div style="--c:var(--y)"><div class="im"><span>img/optima/home-mobile.png</span><img src="img/optima/home-mobile.png" alt="Home mobile" onerror="this.remove()"></div><div class="cap">Mobile</div><p class="ex">Giga residui sul totale, rinnovo, minuti, SMS e credito.</p></div>
+  </div>
+</section>
+
+<section class="wrap rv" id="dettagli">
+  <span class="tav">Tav. 04 / 05</span>
+  <div class="eyebrow">Capitolo 04 · Il resto dell’app</div>
+  <h2>Le altre schermate<span class="dot">.</span></h2>
+  <div class="g3 sheet">
+    <div><div class="im"><span>img/optima/accesso.png</span><img src="img/optima/accesso.png" alt="Primo accesso" onerror="this.remove()"></div><div class="cap">Primo accesso</div><p class="ex">Due pulsanti: «Fai il primo accesso» è l’azione principale, «Accedi» quella secondaria.</p></div>
+    <div><div class="im"><span>img/optima/fatture.png</span><img src="img/optima/fatture.png" alt="Fatture" onerror="this.remove()"></div><div class="cap">Fatture</div><p class="ex">Elenco dell’anno con importo ben visibile e card per pagare quella in sospeso.</p></div>
+    <div><div class="im"><span>img/optima/offerte.png</span><img src="img/optima/offerte.png" alt="Offerte" onerror="this.remove()"></div><div class="cap">Offerte</div><p class="ex">Tre proposte, ognuna con un titolo, una riga di testo e un solo pulsante.</p></div>
+    <div><div class="im"><span>img/optima/assistenza.png</span><img src="img/optima/assistenza.png" alt="OptiBot" onerror="this.remove()"></div><div class="cap">OptiBot</div><p class="ex">La chat chiede subito il tipo di richiesta con dei pulsanti, senza scrivere.</p></div>
+    <div><div class="im"><span>img/optima/profilo.png</span><img src="img/optima/profilo.png" alt="Profilo" onerror="this.remove()"></div><div class="cap">Profilo</div><p class="ex">Voci raggruppate in due blocchi: i miei dati e le informazioni sull’app.</p></div>
+    <div><div class="im"><span>img/optima/codice-cliente.png</span><img src="img/optima/codice-cliente.png" alt="Codice cliente" onerror="this.remove()"></div><div class="cap">Codice cliente</div><p class="ex">Codice grande, con copia e condividi. L’avviso rosso ricorda di non darlo a nessuno.</p></div>
+  </div>
+</section>
+
+<section class="wrap rv" id="specifiche">
+  <span class="tav">Tav. 05 / 05</span>
+  <div class="eyebrow">Capitolo 05 · Specifiche</div>
+  <h2>Il cartiglio<span class="dot">.</span></h2>
+  <div class="tb sheet">
+    <div><span class="mono">Tipo</span><p>Redesign UI/UX<small>Ridisegno dell’app MyOptima, senza toccare i servizi che offre.</small></p></div>
+    <div><span class="mono">Output</span><p>Prototipo mobile<small>Schermate pensate per telefono, in verticale.</small></p></div>
+    <div><span class="mono">Formato</span><p>390 × 844 px<small>Una sola larghezza di riferimento per tutte le schermate.</small></p></div>
+    <div><span class="mono">Schermate</span><p>10 ridisegnate<small>Quattro home (luce, gas, internet, mobile), accesso, fatture, offerte, OptiBot, profilo e codice cliente.</small></p></div>
+    <div><span class="mono">Navigazione</span><p>Barra a cinque voci<small>Home, Fatture, Offerte, Aiuto, Profilo.</small></p></div>
+    <div><span class="mono">Palette</span><div class="pal">
+      <span><i style="--c:#9ACD32"></i>#9ACD32</span>
+      <span><i style="--c:#00B8E2"></i>#00B8E2</span>
+      <span><i style="--c:#FF3566"></i>#FF3566</span>
+      <span><i style="--c:#FABB00"></i>#FABB00</span>
+    </div></div>
+  </div>
+</section>
+
+<section class="wrap rv" id="fine" style="padding-bottom:160px">
+  <a class="btn red" href="index.html">Torna ai progetti <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></i></a>
+</section>
+
+<script>
+const io=new IntersectionObserver(r=>r.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.1});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+</script>
+</body>
+</html>
