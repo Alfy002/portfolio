@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Totemino – Alfonso Ferraro</title>
+<meta name="claude:search" content="Case study di Totemino, menu digitale SaaS per ristoranti, raccontato come una tavola tecnica su sfondo blueprint: lato cliente, pannello del ristorante, personalizzazione e specifiche tecniche. Stile scuro rosso con font Anton.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#141210;--card:#1b1917;--red:#f43a2a;--mut:#9a948f;--line:#2a2623;--ac:#d97757;--warm:#c9a45c;--calm:#6fb5b0;--ok:#8fb573;--mono:"JetBrains Mono",ui-monospace,monospace;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:#fff;font:15px/1.7 Inter,system-ui,sans-serif;background-image:linear-gradient(#f43a2a14 1px,transparent 1px),linear-gradient(90deg,#f43a2a14 1px,transparent 1px),linear-gradient(#f43a2a08 1px,transparent 1px),linear-gradient(90deg,#f43a2a08 1px,transparent 1px);background-size:128px 128px,128px 128px,16px 16px,16px 16px;overflow-x:hidden}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;text-transform:uppercase;font-weight:400;line-height:1}
+.dot{color:var(--red)}
+.wrap{max-width:1000px;margin:0 auto;padding:96px 24px;position:relative}
+.eyebrow{font:12px Anton,Impact,sans-serif;color:var(--red);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+h2{font-size:clamp(34px,5vw,56px);margin-bottom:24px}
+p{color:var(--mut);max-width:620px;margin-bottom:16px}p b{color:#fff;font-weight:600}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.5px;color:var(--red)}
+.top{display:flex;justify-content:space-between;padding:28px 24px;max-width:1100px;margin:0 auto}
+.top a{color:#fff;text-decoration:none;font:600 11px Inter;text-transform:uppercase;letter-spacing:.8px}
+.top .logo{font:26px Anton}
+
+/* tavola: numero e crocini agli angoli */
+.tav{position:absolute;top:56px;right:24px;font-family:var(--mono);font-size:10px;letter-spacing:1px;color:#f43a2a99;text-transform:uppercase}
+.sheet{position:relative}
+.sheet::before,.sheet::after{content:"";position:absolute;width:14px;height:14px;border:solid #f43a2a99;pointer-events:none}
+.sheet::before{top:-8px;left:-8px;border-width:1px 0 0 1px}
+.sheet::after{bottom:-8px;right:-8px;border-width:0 1px 1px 0}
+
+/* hero */
+.hero{min-height:80vh;display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:48px;align-items:center}
+.hero-txt{display:flex;flex-direction:column}
+.hero h1{font-size:clamp(40px,7.5vw,88px);letter-spacing:1px}
+.hero .stamp{display:inline-block;border:2px solid var(--red);color:var(--red);padding:4px 12px;font:600 11px Inter;letter-spacing:1px;text-transform:uppercase;transform:rotate(-3deg);margin-bottom:24px;align-self:flex-start}
+.hero-ph{position:relative}
+.hero-ph .im{transform:rotate(3deg)}.hero-ph .im:hover{transform:rotate(0)}
+.dim{position:absolute;font-family:var(--mono);font-size:10px;color:#f43a2acc;letter-spacing:.5px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.dim.v{left:-34px;top:0;bottom:0;writing-mode:vertical-rl;transform:rotate(180deg);justify-content:center}
+.dim.v::before,.dim.v::after{content:"";flex:1;border-left:1px solid #f43a2a88}
+.dim.h{left:0;right:0;bottom:-30px;justify-content:center}
+.dim.h::before,.dim.h::after{content:"";flex:1;border-top:1px solid #f43a2a88}
+.meta{display:flex;gap:32px;flex-wrap:wrap;margin-top:40px;border-top:1px dashed var(--line);padding-top:16px}.meta span{display:block;color:var(--mut);font-size:12px}
+.meta a{color:#fff}
+
+.bp{position:relative;border:1px dashed #f43a2a88;background:#141210cc;padding:32px;margin:32px 0}
+.bp::before{content:attr(data-t);position:absolute;top:-10px;left:16px;background:var(--bg);padding:0 8px;font:600 10px Inter;letter-spacing:1px;text-transform:uppercase;color:var(--red)}
+
+.im{position:relative;aspect-ratio:9/19.5;background:#9a9a9a;border-radius:20px;display:grid;place-items:center;overflow:hidden;box-shadow:0 16px 32px #0008;transition:transform .4s}
+.im:hover{transform:translateY(-8px) rotate(-1deg)}
+.im span{color:#222;font:600 12px/1.4 Inter,monospace;text-align:center;padding:8px;word-break:break-all}
+.im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cap{font:600 11px Inter;text-transform:uppercase;letter-spacing:.8px;text-align:center;margin-top:12px;color:#fff}
+.cap::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c,var(--red));margin-right:8px}
+.ex{font-size:13px;line-height:1.5;text-align:center;margin:6px auto 0}
+
+/* 01 · mappa delle quattro schede */
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px dashed #f43a2a88;margin-top:40px}
+.tabs div{padding:24px;position:relative}
+.tabs div+div{border-left:1px dashed #f43a2a55}
+.tabs .mono{display:block;margin-bottom:12px}
+.tabs h3{font-size:26px;margin-bottom:8px}
+.tabs p{font-size:13px;line-height:1.55;margin:0}
+
+/* 02 · telefono quotato */
+.anno{display:grid;grid-template-columns:260px minmax(0,1fr);gap:56px;align-items:start;margin-top:40px}
+.pin-ph{position:relative}
+.pin{position:absolute;left:-14px;width:24px;height:24px;margin-top:-12px;border-radius:50%;background:var(--red);color:#fff;font:600 11px/24px Inter;text-align:center;box-shadow:0 0 0 4px #f43a2a33;z-index:2}
+.pin::after{content:"";position:absolute;left:24px;top:11px;width:26px;border-top:1px dashed #fff8}
+.notes{list-style:none;padding:0;counter-reset:n}
+.notes li{counter-increment:n;display:grid;grid-template-columns:32px minmax(0,1fr);gap:4px 12px;padding:16px 0;border-bottom:1px dashed var(--line);color:var(--mut);font-size:14px;line-height:1.6}
+.notes li:first-child{padding-top:0}
+.notes li::before{content:counter(n,decimal-leading-zero);font-family:var(--mono);font-size:12px;color:var(--red);padding-top:2px;grid-row:span 2}
+.notes b{color:#fff;font-weight:600}
+.sw{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin:0 6px 0 0;vertical-align:baseline}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:56px}
+
+/* 03 · flusso Allena */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;margin-top:40px;position:relative}
+.step{position:relative}
+.step:not(:last-child)::after{content:"";position:absolute;top:42%;right:-34px;width:28px;height:28px;margin-top:-14px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M13 5l7 7-7 7'/%3E%3C/svg%3E") center/14px no-repeat;z-index:2}
+.step .mono{display:block;text-align:center;margin-bottom:10px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:48px}
+.fact{border-left:2px solid var(--red);padding:4px 0 4px 16px}
+.fact b{display:block;color:#fff;font-weight:600;margin-bottom:4px}
+.fact p{font-size:13px;line-height:1.55;margin:0}
+
+/* 04 · impara e tu */
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+
+/* 05 · cartiglio tecnico */
+.tb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid #f43a2a88;margin-top:40px;background:#141210e6}
+.tb>div{padding:20px 24px;border-bottom:1px solid #f43a2a44;border-right:1px solid #f43a2a44}
+.tb>div:nth-child(2n){border-right:0}
+.tb>div:nth-last-child(-n+2){border-bottom:0}
+.tb .mono{display:block;margin-bottom:6px;text-transform:uppercase}
+.tb p{color:#fff;margin:0;font-size:14px;line-height:1.55}
+.tb p small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+.pal{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:6px}
+.pal span{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;color:var(--mut)}
+.pal i{width:16px;height:16px;border-radius:4px;background:var(--c);border:1px solid #fff2}
+.credit{font-size:12px;margin-top:16px}
+
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+/* pulsanti: stessa animazione di index */
+.btn{--base:#fff;--ink:#111;--fill:var(--red);--fill-ink:#fff;position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:space-between;gap:18px;min-height:46px;border:0;border-radius:99px;padding:5px 5px 5px 22px;font:600 11px Inter,sans-serif;letter-spacing:.8px;text-transform:uppercase;white-space:nowrap;cursor:pointer;background:var(--base);color:var(--ink);text-decoration:none;transition:color .2s .18s,transform .2s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--fill);clip-path:circle(0% at 50% 50%);transition:clip-path .55s cubic-bezier(.65,0,.35,1)}
+.btn i{width:36px;height:36px;flex:none;border-radius:50%;background:var(--fill);color:var(--fill-ink);display:grid;place-items:center;transition:background-color .35s,color .35s}
+.btn i svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s cubic-bezier(.65,0,.35,1)}
+.btn.red{--base:var(--red);--ink:#fff;--fill:#fff;--fill-ink:var(--red)}
+.btn:hover,.btn:focus-visible{color:var(--fill-ink)}
+.btn.red:hover,.btn.red:focus-visible{color:#111}
+.btn:hover::before,.btn:focus-visible::before{clip-path:circle(75% at 50% 50%)}
+.btn:hover i,.btn:focus-visible i{background:var(--fill-ink);color:var(--fill)}
+.btn:hover i svg,.btn:focus-visible i svg{transform:rotate(-45deg)}
+.btn:active{transform:scale(.96)}
+@media(hover:none){
+.btn:hover,.btn:focus-visible,.btn.red:hover,.btn.red:focus-visible{color:var(--ink)}
+.btn:hover::before,.btn:focus-visible::before{clip-path:circle(0% at 50% 50%)}
+.btn:hover i,.btn:focus-visible i{background:var(--fill);color:var(--fill-ink)}
+.btn:hover i svg,.btn:focus-visible i svg{transform:none}
+.btn:active,.btn.red:active{color:var(--fill-ink)}
+.btn:active::before{clip-path:circle(75% at 50% 50%)}
+.btn:active i{background:var(--fill-ink);color:var(--fill)}
+.btn:active i svg{transform:rotate(-45deg)}
+}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.rv{opacity:0;transform:translateY(32px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+
+@media(max-width:800px){
+.wrap{padding:64px 20px}.bp{padding:24px 20px}.tav{top:28px;right:20px}
+.top{padding:20px}.top a{padding:8px 0}h2{margin-bottom:16px}
+.hero{overflow-x:clip;grid-template-columns:minmax(0,1fr) min(30vw,200px);grid-template-areas:"st ph" "ey ph" "ti ph" "me me";gap:0 14px;align-items:start;min-height:0;padding-top:20px;padding-bottom:56px}
+.hero-txt{display:contents}
+.hero .stamp{grid-area:st;justify-self:start;margin-bottom:22px;padding:3px 10px;font-size:10px}
+.hero .eyebrow{grid-area:ey;font-size:13px;margin-bottom:18px}
+.hero h1{grid-area:ti;font-size:min(8.4vw,64px);line-height:1.02}
+.hero-ph{grid-area:ph}.dim{display:none}
+.hero-ph .im{border-radius:16px}
+.meta{grid-area:me;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:40px}
+.meta div{font:600 13px/1.35 Inter,sans-serif;color:#fff}
+.meta span{font:500 10px Inter,sans-serif;letter-spacing:.8px;text-transform:uppercase;margin-bottom:4px}
+.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tabs div{padding:20px}
+.tabs div:nth-child(3){border-left:0}
+.tabs div:nth-child(n+3){border-top:1px dashed #f43a2a55}
+.anno{grid-template-columns:1fr;gap:40px}
+.pin-ph{max-width:240px;margin:0 auto;width:100%}
+.g3,.g4,.flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}
+.step:not(:last-child)::after{display:none}
+.facts{grid-template-columns:1fr;gap:20px}
+.tb{grid-template-columns:1fr}
+.tb>div{border-right:0}
+.tb>div:nth-last-child(2){border-bottom:1px solid #f43a2a44}
+}
+@media(max-width:480px){.wrap{padding:48px 16px}.tabs{grid-template-columns:1fr}.tabs div{border-left:0!important}.tabs div+div{border-top:1px dashed #f43a2a55}.tabs h3{font-size:22px}.cap{font-size:10px}.ex{font-size:12px}.tb>div{padding:16px}.btn{width:100%;justify-content:space-between}#fine{padding-bottom:96px!important}}
+@media(hover:none){.im:hover{transform:none}.hero-ph .im:hover{transform:rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+/* Totemino: schema a due lati */
+.two{display:grid;grid-template-columns:minmax(0,1fr) 180px minmax(0,1fr);align-items:stretch;margin-top:40px}
+.side{padding:24px}
+.side .mono{display:block;margin-bottom:12px;text-transform:uppercase}
+.side h3{font-size:28px;margin-bottom:16px}
+.side ol{list-style:none;padding:0;counter-reset:s}
+.side li{counter-increment:s;position:relative;padding:0 0 12px 32px;color:var(--mut);font-size:14px;line-height:1.55}
+.side li::before{content:counter(s);position:absolute;left:0;top:1px;width:20px;height:20px;box-sizing:border-box;border-radius:50%;border:1px dashed var(--red);color:var(--red);font:600 10px/1 Inter;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.side li:last-child{padding-bottom:0}
+.core{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;position:relative}
+.core::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px dashed #f43a2a88}
+.core b{position:relative;background:var(--bg);border:1px solid var(--red);padding:14px 12px;text-align:center;font:600 11px/1.4 Inter;letter-spacing:.8px;text-transform:uppercase;color:#fff}
+.core b small{display:block;font:500 10px var(--mono);color:var(--red);letter-spacing:.5px;text-transform:none;margin-top:4px}
+.core span{position:relative;background:var(--bg);padding:0 6px;font:500 10px var(--mono);color:var(--red)}
+/* stato attuale */
+.state{display:flex;gap:16px;align-items:flex-start;margin-top:48px}
+.state i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--red);margin-top:8px;box-shadow:0 0 0 4px #f43a2a33}
+.state p{margin:0;max-width:none}
+/* tavola palette */
+.swatches{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:16px}
+.swatch{border:1px dashed #f43a2a55;padding:12px}
+.swatch div{display:flex;height:40px;border-radius:8px;overflow:hidden;margin-bottom:10px;background:repeating-linear-gradient(45deg,#2a2623 0 6px,#1b1917 6px 12px)}
+.swatch div i{flex:1}
+.swatch b{display:block;font:600 11px Inter;letter-spacing:.8px;text-transform:uppercase}
+.swatch span{font:500 10px var(--mono);color:var(--mut)}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.opt{border-top:1px dashed #f43a2a88;padding-top:12px}
+.opt .mono{display:block;text-transform:uppercase;margin-bottom:6px}
+.opt p{margin:0;font-size:13px;line-height:1.55}
+.opt p b{font-weight:600}
+@media(max-width:800px){
+.two{grid-template-columns:1fr}
+.core{flex-direction:row;padding:20px 0}
+.core::before{left:50%;right:auto;top:0;bottom:0;border-top:0;border-left:1px dashed #f43a2a88}
+.side{padding:20px}
+.swatches{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts{grid-template-columns:1fr}
+}
+@media(max-width:480px){.swatches{grid-template-columns:repeat(2,minmax(0,1fr))}.core{flex-direction:column}}
+/* logo AF: all'hover si sposta e compare la freccia indietro (la hitbox del link non si muove) */
+.top .logo{position:relative;display:inline-block}
+.top .logo::before{content:"";position:absolute;left:0;right:0;top:-8px;bottom:-8px}
+.top .logo .af{display:inline-block;transition:transform .4s cubic-bezier(.65,0,.35,1)}
+.top .logo .back{position:absolute;left:0;top:50%;width:20px;height:20px;margin-top:-10px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:translateX(10px);transition:opacity .3s,transform .4s cubic-bezier(.65,0,.35,1)}
+@media(hover:hover){.top .logo:hover .af,.top .logo:focus-visible .af{transform:translateX(26px)}.top .logo:hover .back,.top .logo:focus-visible .back{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="top"><a class="logo" href=".." aria-label="Torna ai progetti"><svg class="back" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="af">AF<span class="dot">.</span></span></a></div>
+
+<header class="wrap hero">
+<div class="hero-txt">
+  <span class="stamp">Online · SaaS</span>
+  <div class="eyebrow">02 · Web app SaaS · Ristorazione</div>
+  <h1>Un modo unico<br>di leggere<br>il menu<span class="dot">.</span></h1>
+  <div class="meta"><div><span>App</span>Totemino</div><div><span>Ruolo</span>Design e codice</div><div><span>Tipo</span>Web app SaaS</div></div>
+</div>
+<div class="hero-ph"><span class="dim v" aria-hidden="true">844 px</span><div class="im"><span>img/totemino/menu.png</span><img src="img/totemino/menu.png" alt="Menu di Totemino visto dal cliente" onerror="this.remove()"></div><span class="dim h" aria-hidden="true">390 px</span></div>
+</header>
+
+<section class="wrap rv" id="idea">
+  <span class="tav">Tav. 01 / 05</span>
+  <div class="eyebrow">Capitolo 01 · L’idea</div>
+  <h2>Chi lo scrive,<br>chi lo sfoglia<span class="dot">.</span></h2>
+  <p>L’idea nasce da un problema: <b>i menu digitali spesso sono scomodi e non funzionano.</b> Ogni locale ne ha uno diverso, da capire ogni volta.</p>
+  <p>«Ordina ciò che desideri, senza alcuna parola.» Totemino è un menu digitale con <b>due interfacce</b>: quella del cliente al tavolo e quella del locale, che lo prepara e lo aggiorna.</p>
+  <div class="two sheet">
+    <div class="side"><span class="mono">A · Ristorante</span><h3>Gestisce</h3><ol>
+      <li>Accede con ID a 4 cifre e password.</li>
+      <li>Scrive categorie e prodotti.</li>
+      <li>Sceglie tema, palette e sfondo.</li>
+      <li>Scarica il QR da mettere sul tavolo.</li>
+    </ol></div>
+    <div class="core" aria-hidden="true"><span>salva</span><b>Un ID<small>/2371</small></b><span>legge</span></div>
+    <div class="side"><span class="mono">B · Cliente</span><h3>Sfoglia</h3><ol>
+      <li>Inquadra il QR o scrive il codice a 4 cifre.</li>
+      <li>Se il locale ha più menu, sceglie quale.</li>
+      <li>Scorre le categorie, cerca, apre i prodotti.</li>
+      <li>Cambia vista, tema e dimensione del testo.</li>
+    </ol></div>
+  </div>
+</section>
+
+<section class="wrap rv" id="cliente">
+  <span class="tav">Tav. 02 / 05</span>
+  <div class="eyebrow">Capitolo 02 · Lato cliente</div>
+  <h2>Il menu<br>al tavolo<span class="dot">.</span></h2>
+  <div class="anno">
+    <div class="pin-ph"><div class="im"><span>img/totemino/menu.png</span><img src="img/totemino/menu.png" alt="Menu con categorie e prodotti" onerror="this.remove()"></div></div>
+    <ol class="notes">
+      <li><b>Categorie in una barra</b>Resta in alto mentre scorri. Si cambia categoria toccandola o con uno swipe a destra e sinistra.</li>
+      <li><b>Griglia o dettagli</b>Due viste: card con foto, oppure elenco con la descrizione. Il locale sceglie quella di partenza.</li>
+      <li><b>Prodotto in primo piano</b>Badge «Novità» sui prodotti nuovi. Toccando si apre la scheda con foto, descrizione e opzioni.</li>
+      <li><b>Ricerca</b>Un campo per trovare subito un piatto.</li>
+      <li><b>Banner del locale</b>In basso, per eventi e promozioni. Può aprire WhatsApp o un sito.</li>
+    </ol>
+  </div>
+  <div class="g4" style="margin-top:56px">
+    <div><div class="im"><span>img/totemino/home.png</span><img src="img/totemino/home.png" alt="Home con codice a 4 cifre" onerror="this.remove()"></div><div class="cap">Home</div><p class="ex">Si scrive il codice a 4 cifre del locale. Sotto, i menu visti di recente.</p></div>
+    <div><div class="im"><span>img/totemino/scegli-menu.png</span><img src="img/totemino/scegli-menu.png" alt="Scegli menu" onerror="this.remove()"></div><div class="cap">Scegli menu</div><p class="ex">«Cosa cerchi?»: compare solo se il locale ha più di un menu.</p></div>
+    <div><div class="im"><span>img/totemino/prodotto.png</span><img src="img/totemino/prodotto.png" alt="Scheda prodotto" onerror="this.remove()"></div><div class="cap">Prodotto</div><p class="ex">Foto grande, descrizione e opzioni del prodotto.</p></div>
+    <div><div class="im"><span>img/totemino/impostazioni-cliente.png</span><img src="img/totemino/impostazioni-cliente.png" alt="Menu laterale del cliente" onerror="this.remove()"></div><div class="cap">Impostazioni</div><p class="ex">Menu laterale: Griglia o Dettagli, tema e zoom Normale o Piccolo.</p></div>
+  </div>
+  <div class="state"><i aria-hidden="true"></i><p><b>Stato attuale:</b> il menu è in sola consultazione. Carrello e riepilogo dell’ordine sono già nel codice, ma per ora sono spenti.</p></div>
+</section>
+
+<section class="wrap rv" id="ristorante">
+  <span class="tav">Tav. 03 / 05</span>
+  <div class="eyebrow">Capitolo 03 · Lato ristorante</div>
+  <h2>Il pannello<br>del locale<span class="dot">.</span></h2>
+  <p>Dal profilo si raggiunge tutto in tre gruppi: <b>Generali, Configurazione, Anteprima.</b> In Modifica menu e Impostazioni, finché non salvi, compare la barra «Modifiche non salvate» con Scarta e Salva.</p>
+  <div class="g4 sheet">
+    <div><div class="im"><span>img/totemino/accesso.png</span><img src="img/totemino/accesso.png" alt="Accesso" onerror="this.remove()"></div><div class="cap">Accesso</div><p class="ex">ID a 4 cifre e password, oppure «Richiedi info» con un modulo per i nuovi locali.</p></div>
+    <div><div class="im"><span>img/totemino/profilo.png</span><img src="img/totemino/profilo.png" alt="Profilo" onerror="this.remove()"></div><div class="cap">Profilo</div><p class="ex">Foto e nome del locale, poi le voci divise in tre gruppi.</p></div>
+    <div><div class="im"><span>img/totemino/modifica-menu.png</span><img src="img/totemino/modifica-menu.png" alt="Modifica menu" onerror="this.remove()"></div><div class="cap">Modifica menu</div><p class="ex">Tipi di menu, categorie e prodotti, da riordinare trascinando o con le frecce.</p></div>
+    <div><div class="im"><span>img/totemino/prodotto-modifica.png</span><img src="img/totemino/prodotto-modifica.png" alt="Modifica prodotto" onerror="this.remove()"></div><div class="cap">Prodotto</div><p class="ex">Immagine, nome, prezzo, descrizione, «Novità», gruppi di opzioni e allergeni.</p></div>
+    <div><div class="im"><span>img/totemino/impostazioni.png</span><img src="img/totemino/impostazioni.png" alt="Impostazioni" onerror="this.remove()"></div><div class="cap">Impostazioni</div><p class="ex">Sfondo, tema, palette e vista iniziale, con anteprima dal vivo.</p></div>
+    <div><div class="im"><span>img/totemino/banner.png</span><img src="img/totemino/banner.png" alt="Banner" onerror="this.remove()"></div><div class="cap">Banner</div><p class="ex">Titolo, sottotitolo, link a WhatsApp o sito e durata. Scaduto, si elimina da solo.</p></div>
+    <div><div class="im"><span>img/totemino/qr.png</span><img src="img/totemino/qr.png" alt="QR code" onerror="this.remove()"></div><div class="cap">Il tuo QR</div><p class="ex">Si sceglie quale menu aprire e si scarica il QR.</p></div>
+    <div><div class="im"><span>img/totemino/sconti.png</span><img src="img/totemino/sconti.png" alt="Sconti" onerror="this.remove()"></div><div class="cap">Sconti</div><p class="ex">Ogni locale presentato che diventa cliente vale il 25% di sconto, fino al 100%.</p></div>
+  </div>
+</section>
+
+<section class="wrap rv" id="aspetto">
+  <span class="tav">Tav. 04 / 05</span>
+  <div class="eyebrow">Capitolo 04 · Personalizzazione</div>
+  <h2>Ogni locale,<br>il suo menu<span class="dot">.</span></h2>
+  <p>Il ristorante non scrive codice: sceglie da poche opzioni curate, <b>pensate per restare leggibili sia in chiaro sia in scuro.</b></p>
+  <div class="swatches">
+    <div class="swatch"><div></div><b>Classico</b><span>colori Totemino</span></div>
+    <div class="swatch"><div><i style="background:#7CC47F"></i><i style="background:#2E8B57"></i></div><b>Bosco</b><span>#7CC47F · #2E8B57</span></div>
+    <div class="swatch"><div><i style="background:#FFB36B"></i><i style="background:#E8603C"></i></div><b>Tramonto</b><span>#FFB36B · #E8603C</span></div>
+    <div class="swatch"><div><i style="background:#B9A2F5"></i><i style="background:#8A5CE0"></i></div><b>Lavanda</b><span>#B9A2F5 · #8A5CE0</span></div>
+    <div class="swatch"><div><i style="background:#F7B6C8"></i><i style="background:#D6457A"></i></div><b>Rosa</b><span>#F7B6C8 · #D6457A</span></div>
+    <div class="swatch"><div><i style="background:#C9CDD4"></i><i style="background:#4B5563"></i></div><b>Grafite</b><span>#C9CDD4 · #4B5563</span></div>
+  </div>
+  <div class="opts">
+    <div class="opt"><span class="mono">Modalità</span><p><b>Automatico, Chiaro, Scuro.</b> Automatico segue le impostazioni del telefono del cliente.</p></div>
+    <div class="opt"><span class="mono">Sfondo</span><p><b>Nessuno, Mente, Natura, Bellavita, Pane.</b> Un motivo leggero dietro al menu.</p></div>
+    <div class="opt"><span class="mono">Vista iniziale</span><p><b>Griglia o Dettagli.</b> Il cliente può comunque cambiarla da solo.</p></div>
+  </div>
+</section>
+
+<section class="wrap rv" id="specifiche">
+  <span class="tav">Tav. 05 / 05</span>
+  <div class="eyebrow">Capitolo 05 · Specifiche</div>
+  <h2>Il cartiglio<span class="dot">.</span></h2>
+  <div class="tb sheet">
+    <div><span class="mono">Frontend</span><p>HTML, CSS e JavaScript<small>Scritti a mano, senza framework. Icone Font Awesome.</small></p></div>
+    <div><span class="mono">Backend</span><p>Cloudflare Worker<small>Un solo file gestisce accessi, salvataggi e caricamento immagini.</small></p></div>
+    <div><span class="mono">Dati</span><p>Cloudflare R2<small>Ogni locale ha una cartella con menu, impostazioni, banner e immagini.</small></p></div>
+    <div><span class="mono">Backup</span><p>Ultime 3 versioni<small>A ogni salvataggio la versione precedente del menu viene conservata.</small></p></div>
+    <div><span class="mono">Accesso</span><p>Sessione con cookie firmato<small>Resta attiva e si rinnova a ogni visita.</small></p></div>
+    <div><span class="mono">Font</span><p>Klein e QS<small>Klein per i titoli, QS per i testi del menu.</small></p></div>
+  </div>
+</section>
+
+<section class="wrap rv" id="fine" style="padding-bottom:160px">
+  <div class="btns">
+    <a class="btn red" href="https://totemino.app" target="_blank" rel="noopener">Apri Totemino <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></i></a>
+    <a class="btn" href="..">Torna ai progetti <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></i></a>
+  </div>
+</section>
+
+<script>
+const io=new IntersectionObserver(r=>r.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.1});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+</script>
+</body>
+</html>
